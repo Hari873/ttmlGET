@@ -1,0 +1,98 @@
+name: Release ttmlGET
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish-tauri:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: macos-latest
+            args: ""
+          - platform: ubuntu-22.04
+            args: ""
+          - platform: windows-latest
+            args: ""
+
+    runs-on: ${{ matrix.platform }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Rust cache
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - name: Install Linux dependencies
+        if: matrix.platform == 'ubuntu-22.04'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            libwebkit2gtk-4.1-dev \
+            libappindicator3-dev \
+            librsvg2-dev \
+            patchelf \
+            libssl-dev \
+            libasound2-dev \
+            build-essential
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Build and upload to GitHub Release
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tagName: v1.0
+          releaseName: "ttmlGET v1.0"
+          releaseDraft: false
+          prerelease: false
+          args: ${{ matrix.args }}
+          releaseBody: |
+            ## ttmlGET v1.0
+
+            Lightweight Apple Music `.ttml` and `.lrc` lyrics downloader inspired by LRCGET.
+
+            ### Downloads & Installation
+
+            #### macOS (`.dmg`)
+            1. Download the `.dmg` file, open it, and drag **ttmlGET.app** into **Applications**.
+            2. Because this build is not notarized with an Apple Developer certificate, macOS Gatekeeper may block it on first launch. To fix this, run:
+               ```bash
+               xattr -cr /Applications/ttmlGET.app
+               ```
+               *(Alternatively, open **System Settings → Privacy & Security**, scroll down, and click **Open Anyway**.)*
+
+            #### Windows (`.exe` / `.msi`)
+            1. Download and run the `.exe` (NSIS) or `.msi` installer.
+            2. If Windows SmartScreen warns about an unrecognized app, click **More info → Run anyway**.
+
+            #### Linux (`.AppImage` / `.deb`)
+            - **AppImage:**
+              ```bash
+              chmod +x ttmlGET_*.AppImage
+              ./ttmlGET_*.AppImage
+              ```
+            - **Debian / Ubuntu (`.deb`):**
+              ```bash
+              sudo apt install ./ttmlGET_*.deb
+              ```
