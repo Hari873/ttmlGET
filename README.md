@@ -2,7 +2,15 @@
 
 A lightweight desktop utility inspired by [LRCGET](https://github.com/tranxuanthang/lrcget) for scanning local music libraries and fetching time-synced **`.ttml`** (and optional **`.lrc`**) lyrics directly from Apple Music.
 
-Built with **Tauri v2**, **Rust**, **React**, **Tailwind CSS**, and **shadcn/ui**.
+Built with **Tauri v2**, **TypeScript**, **React**, **Tailwind CSS**, and **shadcn/ui** (with a minimal **Rust** shell for Apple Music login cookie capture and multi-core `lofty` scanning).
+
+## Preview
+
+### Library View
+![ttmlGET library view showing synced syllable, line, manual, and missing tracks](docs/preview.png)
+
+### Manual Search & Crosscheck Player
+![ttmlGET search dialog with real-time word-by-word TTML preview player](docs/preview-player.png)
 
 ## Features
 

@@ -87,7 +87,8 @@ function parseTtmlSynced(xml: string): { lines: TimedLine[]; isSyllable: boolean
 }
 
 function formatMs(ms: number): string {
-  const totalSec = Math.max(0, Math.floor(ms / 1000));
+  if (!Number.isFinite(ms) || ms <= 0) return "0:00";
+  const totalSec = Math.floor(ms / 1000);
   const m = Math.floor(totalSec / 60);
   const s = totalSec % 60;
   return `${m}:${s.toString().padStart(2, "0")}`;
@@ -186,9 +187,10 @@ export function TtmlPreviewPlayer({
       <audio
         ref={audioRef}
         src={audioSrc}
-        onLoadedMetadata={(e) =>
-          setDurationMs(Math.round(e.currentTarget.duration * 1000) || 0)
-        }
+        onLoadedMetadata={(e) => {
+          const d = e.currentTarget.duration;
+          setDurationMs(Number.isFinite(d) && d > 0 ? Math.round(d * 1000) : 0);
+        }}
         onEnded={() => setPlaying(false)}
         onError={() =>
           setAudioError("Could not play this audio format in WebView.")
