@@ -3,10 +3,29 @@ export interface AppSettings {
   fetchDelayMs: number;
 }
 
+export interface AuthCredentials {
+  mediaUserToken: string;
+  developerToken: string;
+  storefront: string;
+}
+
 export interface AuthStatus {
   authenticated: boolean;
   storefront: string | null;
   hasDeveloperToken: boolean;
+}
+
+export interface ScannedTrack {
+  filePath: string;
+  fileName: string;
+  title: string;
+  artist: string;
+  album: string;
+  trackNumber: number | null;
+  durationSecs: number | null;
+  ttmlPath: string | null;
+  ttmlType: "none" | "syllable" | "line" | "plain";
+  status: "missing" | "synced";
 }
 
 export interface DirectoryEntry {
