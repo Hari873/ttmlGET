@@ -62,13 +62,13 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
-          tagName: v1.1
-          releaseName: "ttmlGET v1.1"
+          tagName: ${{ github.ref_name }}
+          releaseName: "ttmlGET ${{ github.ref_name }}"
           releaseDraft: false
           prerelease: false
           args: ${{ matrix.args }}
           releaseBody: |
-            ## ttmlGET v1.1
+            ## ttmlGET ${{ github.ref_name }}
 
             Lightweight Apple Music `.ttml` and `.lrc` lyrics downloader inspired by LRCGET.
 

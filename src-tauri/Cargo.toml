@@ -1,6 +1,6 @@
 [package]
 name = "ttmlget"
-version = "1.1.0"
+version = "1.2.0"
 description = "Lightweight Apple Music TTML lyrics fetcher for local music libraries"
 authors = ["TTMLGET"]
 edition = "2021"
@@ -16,7 +16,7 @@ tauri-build = { version = "2", features = [] }
 tauri = { version = "2", features = ["protocol-asset", "devtools"] }
 tauri-plugin-dialog = "2"
 tauri-plugin-sql = { version = "2", features = ["sqlite"] }
-tauri-plugin-http = "2"
+tauri-plugin-http = { version = "2", features = ["unsafe-headers"] }
 tauri-plugin-fs = "2"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
